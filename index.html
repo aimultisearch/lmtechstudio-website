@@ -18,7 +18,7 @@
   <link rel="stylesheet" href="style.css" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500&family=Lilita+One&display=swap" rel="stylesheet" />
 </head>
 <body>
 
@@ -44,6 +44,36 @@
   </section>
 
   <main>
+
+    <!-- ── GAME: THONK! ──────────────────────────────────────────────────── -->
+    <section class="game-section">
+      <h2>Game</h2>
+      <div class="thonk-card">
+        <div class="thonk-text">
+          <a href="https://thonkgame.com/" target="_blank" rel="noopener noreferrer" class="thonk-logo-link">
+            <img src="thonk/logo.webp" alt="THONK!" class="thonk-logo" />
+          </a>
+          <p class="thonk-tag">Our first game.</p>
+          <p class="thonk-desc">
+            A frantic whack-a-mole for mobile. Smash monsters on a 3×3 board, upgrade your hammer,
+            and survive whatever is waiting between the levels. Six worlds, six bosses,
+            and a few surprises we won't spoil.
+          </p>
+          <div class="badge-row thonk-badges">
+            <span class="badge">Coming soon on Android</span>
+            <span class="badge">Coming soon on iOS</span>
+          </div>
+          <a class="thonk-cta" href="https://thonkgame.com/" target="_blank" rel="noopener noreferrer">Visit thonkgame.com ›</a>
+        </div>
+        <div class="thonk-game" id="thonk-game">
+          <div class="thonk-board" id="thonk-board" aria-label="Mini THONK! board: tap the monsters, not the bombs"></div>
+          <div class="thonk-scorebar">
+            <span class="thonk-hint">Go on, try it. Tap the monsters, never the bombs.</span>
+            <span>Score <b id="thonk-score">0</b></span>
+          </div>
+        </div>
+      </div>
+    </section>
 
     <!-- ── APPS ───────────────────────────────────────────────────────────── -->
     <section class="apps">
@@ -295,6 +325,7 @@
   </div>
 
   <script src="script.js"></script>
+  <script src="thonk/thonk.js"></script>
   <script>
     function toggleOlderNews() {
       const older = document.getElementById('older-news');

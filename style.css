@@ -514,3 +514,178 @@ footer a:hover {
 .modal-cta-grey:hover {
   background: linear-gradient(135deg, rgba(180,180,180,0.22), rgba(140,140,140,0.16));
 }
+
+/* ── GAME: THONK! (same mini board as thonkgame.com) ───────────────────────── */
+.game-section {
+  padding: 90px 7vw 0;
+}
+
+.game-section h2 {
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  color: rgba(255,255,255,0.45);
+  margin-bottom: 32px;
+  margin-top: 0;
+}
+
+.thonk-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 48px;
+  align-items: center;
+  padding: 48px 52px;
+  border-radius: 32px;
+  background: radial-gradient(120% 140% at 85% 50%, #3a230f 0%, #1a1009 45%, #0b1020 100%);
+  border: 1px solid rgba(255,255,255,0.10);
+  box-shadow: 0 30px 90px rgba(0,0,0,0.45);
+  transition: box-shadow 0.35s ease;
+}
+
+.thonk-card:hover {
+  box-shadow: 0 35px 120px rgba(255, 170, 40, 0.22);
+}
+
+.thonk-logo {
+  width: min(320px, 80%);
+  display: block;
+  filter: drop-shadow(0 10px 18px rgba(0,0,0,0.5));
+}
+
+.thonk-tag {
+  font-family: 'Lilita One', 'Arial Rounded MT Bold', system-ui, sans-serif;
+  font-size: 26px;
+  color: #ffc531;
+  margin: 18px 0 8px;
+}
+
+.thonk-desc {
+  font-size: 17px;
+  line-height: 1.6;
+  color: rgba(255,255,255,0.75);
+  margin: 0 0 20px;
+}
+
+.thonk-badges {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 22px;
+}
+
+.thonk-cta {
+  display: inline-block;
+  font-family: 'Lilita One', 'Arial Rounded MT Bold', system-ui, sans-serif;
+  font-size: 20px;
+  color: #24160d;
+  background: #ffc531;
+  padding: 12px 24px;
+  border-radius: 999px;
+  text-decoration: none;
+  box-shadow: 0 5px 0 #b3721b;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.thonk-cta:hover {
+  transform: translateY(2px);
+  box-shadow: 0 3px 0 #b3721b;
+}
+
+.thonk-game {
+  position: relative;
+  justify-self: center;
+  width: min(440px, 100%);
+}
+
+.thonk-board {
+  position: relative;
+  aspect-ratio: 1;
+  background: url(thonk/board.webp) center / 100% 100% no-repeat;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2.5%;
+  padding: 10.5%;
+  cursor: url(thonk/hammer_cursor.png) 48 20, pointer;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+  filter: drop-shadow(0 22px 30px rgba(0,0,0,.55));
+}
+
+.thonk-hole {
+  position: relative;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  background: radial-gradient(ellipse at 50% 55%, #000 0%, #120a05 45%, #2a170b 70%, transparent 72%);
+  border-radius: 50%;
+  cursor: inherit;
+  overflow: hidden;
+}
+
+.thonk-hole img {
+  --s: 1;
+  position: absolute;
+  left: 18%;
+  width: 64%;
+  bottom: 22%;
+  transform: translateY(150%);
+  transform-origin: 50% 100%;
+  opacity: 0;
+  transition: transform .14s ease-out, opacity .1s;
+  pointer-events: none;
+}
+
+.thonk-hole.up img { transform: translateY(0) scale(var(--s)); opacity: 1; }
+.thonk-hole.hit img { transform: translateY(0) scale(calc(var(--s) * 1.15), calc(var(--s) * .8)); opacity: 1; transition: transform .06s; }
+
+.thonk-pop {
+  position: absolute;
+  pointer-events: none;
+  z-index: 5;
+  font: 400 2rem/1 'Lilita One', 'Arial Rounded MT Bold', system-ui, sans-serif;
+  color: #ffc531;
+  text-shadow: 0 3px 0 #6b2f0a, 0 0 12px rgba(0,0,0,.6);
+  animation: thonk-pop .7s ease-out forwards;
+}
+
+.thonk-pop.boom { color: #e5372f; text-shadow: 0 3px 0 #4a0905; }
+
+@keyframes thonk-pop {
+  from { transform: translate(-50%, -20%) scale(.6); opacity: 1; }
+  to { transform: translate(-50%, -140%) scale(1.15); opacity: 0; }
+}
+
+.thonk-game.shake { animation: thonk-shake .3s; }
+
+@keyframes thonk-shake {
+  25% { transform: translate(-6px, 3px) }
+  50% { transform: translate(5px, -4px) }
+  75% { transform: translate(-3px, 2px) }
+}
+
+.thonk-scorebar {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  margin-top: 14px;
+  padding: 0 6px;
+  font: 400 1.3rem/1 'Lilita One', 'Arial Rounded MT Bold', system-ui, sans-serif;
+}
+
+.thonk-hint {
+  font: 600 .9rem/1.3 Inter, Arial, sans-serif;
+  color: rgba(255,255,255,0.6);
+}
+
+.thonk-scorebar b { color: #ffc531; font-weight: 400; }
+.thonk-scorebar > span:last-child { white-space: nowrap; }
+
+@media (max-width: 820px) {
+  .game-section { padding: 60px 5vw 0; }
+  .thonk-card { grid-template-columns: 1fr; padding: 32px 24px; gap: 32px; }
+  .thonk-logo { margin: 0 auto; }
+  .thonk-text { text-align: center; }
+  .thonk-badges { justify-content: center; }
+}
