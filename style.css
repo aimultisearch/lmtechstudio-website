@@ -238,6 +238,14 @@ body {
   display: block;
 }
 
+.icon-thonk {
+  width: 38px;
+  height: 38px;
+  object-fit: cover;
+  border-radius: 10px;   /* like its Android launcher icon */
+  display: block;
+}
+
 .icon-findapps {
   width: 39px;
   height: 39px;
@@ -678,3 +686,6 @@ footer a:hover {
   .thonk-text { text-align: center; }
   .thonk-badges { justify-content: center; }
 }
+
+/* the THONK! news line is a link: keep it looking like the other news lines */
+a.update-item { text-decoration: none; color: inherit; }
