@@ -239,10 +239,9 @@ body {
 }
 
 .icon-thonk {
-  width: 38px;
-  height: 38px;
-  object-fit: cover;
-  border-radius: 10px;   /* like its Android launcher icon */
+  width: 40px;
+  height: 40px;
+  object-fit: contain;   /* the monster alone, no green background */
   display: block;
 }
 
